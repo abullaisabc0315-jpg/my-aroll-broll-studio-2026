@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>AI A-Roll & B-Roll Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:#f1f5f9;font-family:Arial,sans-serif;padding:16px}
+.container{max-width:750px;margin:auto}
+header{text-align:center;padding:20px 5px}
+h1{font-size:25px;color:#60a5fa;margin:5px}
+.subtitle{color:#aab8ca;font-size:14px}
+.panel{background:#1e293b;padding:17px;border-radius:13px;margin:15px 0}
+h2{font-size:18px;margin-top:0;color:#93c5fd}
+label{display:block;margin:14px 0 7px;font-weight:bold}
+textarea,select{width:100%;padding:12px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:white;font-size:15px}
+textarea{min-height:140px;resize:vertical}
+select{min-height:43px}
+.option{display:block;padding:10px;background:#0f172a;border-radius:8px;margin:7px 0;font-weight:normal}
+input[type=radio]{margin-right:8px}
+button{width:100%;padding:13px;border:0;border-radius:9px;background:#2563eb;color:white;font-size:16px;font-weight:bold;margin-top:12px}
+button.secondary{background:#475569}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b1220;padding:14px;border-radius:9px;color:#a7f3d0;font-size:13px;min-height:80px}
+.note{font-size:12px;color:#aab8ca;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>AI A-Roll & B-Roll Studio</h1>
+<p class="subtitle">Professional Video Prompt & JSON Generator</p>
+</header>
+
+<section class="panel">
+<h2>1. Enter Your A-Roll</h2>
+<label for="aroll">Complete Original A-Roll — اپنا مکمل اصل متن لکھیں</label>
+<textarea id="aroll" placeholder="Paste your complete A-Roll dialogue or script here..."></textarea>
+</section>
+
+<section class="panel">
+<h2>2. Select Video Category — ویڈیو کی قسم منتخب کریں</h2>
+<select id="category">
+<option value="Motivational Video">Motivational Video — حوصلہ افزائی</option>
+<option value="Drama">Drama — ڈرامہ</option>
+<option value="Film / Cinema">Film / Cinema — فلم</option>
+<option value="History / Storytelling">History / Storytelling — تاریخ اور کہانی</option>
+<option value="Other / Voiceover / Audio">Other / Voiceover / Audio — دیگر / وائس اوور</option>
+<option value="Health / Medical">Health / Medical — صحت / طبی موضوعات</option>
+<option value="Advertising / Commercial / UGC">Advertising / Commercial / UGC — اشتہارات</option>
+</select>
+</section>
+
+<section class="panel">
+<h2>3. B-Roll Type — بی رول کی قسم</h2>
+<label class="option"><input type="radio" name="btype" value="Integrated B-Roll" checked> Integrated B-Roll — اصل ویڈیو کے ساتھ بی رول</label>
+<label class="option"><input type="radio" name="btype" value="Separate B-Roll"> Separate B-Roll — الگ بی رول مناظر</label>
+</section>
+
+<section class="panel">
+<h2>4. Output Format — نتیجے کی شکل</h2>
+<label class="option"><input type="radio" name="format" value="Complete Prompt" checked> One Complete Prompt — ایک مکمل پرامپٹ</label>
+<label class="option"><input type="radio" name="format" value="Scene-by-Scene Prompts"> Separate Scene-by-Scene Prompts — ہر منظر کا الگ پرامپٹ</label>
+</section>
+
+<section class="panel">
+<h2>5. Generate JSON — JSON تیار کریں</h2>
+<button onclick="generateJSON()">Generate Professional JSON</button>
+<button class="secondary" onclick="copyJSON()">Copy JSON — کاپی کریں</button>
+<button class="secondary" onclick="downloadJSON()">Download JSON — فائل محفوظ کریں</button>
+<label>Generated Output — تیار شدہ نتیجہ</label>
+<pre id="output">Your JSON output will appear here...</pre>
+<p class="note">This first version creates structured JSON prompts in your browser. Actual AI video generation requires a separate video-generation service.</p>
+</section>
+</div>
+
+<script>
+let generated = null;
+
+function generateJSON(){
+ const original = document.getElementById("aroll").value.trim();
+ if(!original){
+  alert("Please enter your A-Roll first.");
+  return;
+ }
+
+ const category = document.getElementById("category").value;
+ const btype = document.querySelector('input[name="btype"]:checked').value;
+ const format = document.querySelector('input[name="format"]:checked').value;
+
+ const scenes = original
+ .split(/(?<=[.!?۔؟])\s+/)
+ .filter(s => s.trim().length > 0);
+
+ const sceneList = scenes.map((scene,index)=>({
+  scene_number:index+1,
+  original_a_roll:scene,
+  b_roll_prompt:
+  "Create a professional visual scene relevant to this exact dialogue: "+
+  scene+
+  ". Category: "+category+
+  ". Use realistic visuals, suitable lighting, professional camera work and natural movement. Do not alter the original dialogue.",
+  audio_instruction:"Preserve the original A-Roll dialogue and audio exactly.",
+  continuity_instruction:"Maintain visual consistency, natural transitions and appropriate pacing."
+ }));
+
+ generated = {
+  project:"AI A-Roll & B-Roll Studio",
+  category:category,
+  b_roll_type:btype,
+  output_format:format,
+  original_a_roll:original,
+  preservation_rules:[
+   "Preserve all original A-Roll dialogue exactly.",
+   "Do not remove, rewrite or change the original meaning.",
+   "Keep original audio and voice intact.",
+   "Use relevant professional B-Roll visuals.",
+   "Maintain consistent visual quality."
+  ],
+  scenes:format==="Complete Prompt"?[{
+   scene_number:1,
+   original_a_roll:original,
+   b_roll_prompt:"Create a complete professional B-Roll visual plan for the entire original A-Roll. Category: "+category+". B-Roll type: "+btype+". Preserve all original dialogue and audio. Use relevant visuals, professional camera movement, natural transitions and consistent visual style.",
+   scene_breakdown:sceneList
+  }]:sceneList
+ };
+
+ document.getElementById("output").textContent=
+ JSON.stringify(generated,null,2);
+}
+
+async function copyJSON(){
+ if(!generated){
+  alert("Generate JSON first.");
+  return;
+ }
+ try{
+  await navigator.clipboard.writeText(JSON.stringify(generated,null,2));
+  alert("JSON copied successfully.");
+ }catch(e){
+  alert("Please select and copy the output manually.");
+ }
+}
+
+function downloadJSON(){
+ if(!generated){
+  alert("Generate JSON first.");
+  return;
+ }
+ const blob=new Blob([JSON.stringify(generated,null,2)],{type:"application/json"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="aroll-broll-output.json";
+ a.click();
+ URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
