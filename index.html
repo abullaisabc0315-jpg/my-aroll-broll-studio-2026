@@ -1,318 +1,695 @@
 
- 
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>AI A-Roll & B-Roll Studio</title>
 
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:12px;background:#101827;color:#f1f5f9;
+ font-family:Arial,sans-serif
+}
+.container{width:100%;max-width:1100px;margin:auto}
+header{text-align:center;padding:18px 5px}
+h1{font-size:25px;color:#60a5fa}
+.subtitle{color:#aab8ca;font-size:14px}
+.panel{
+ background:#1e293b;padding:16px;border-radius:13px;
+ margin:14px 0;width:100%
+}
+h2{font-size:18px;color:#93c5fd;margin-top:0}
+label{display:block;margin:12px 0 7px;font-weight:bold}
+textarea{
+ display:block;width:100%;min-height:220px;padding:14px;
+ border-radius:8px;border:1px solid #475569;
+ background:#0f172a;color:white;font-size:15px;
+ line-height:1.7;resize:vertical
+}
+button{
+ display:block;width:100%;padding:12px;border:0;
+ border-radius:9px;background:#2563eb;color:white;
+ font-size:15px;font-weight:bold;margin-top:10px;
+ cursor:pointer;line-height:1.5
+}
+button.secondary{background:#475569}
+button.danger{background:#b91c1c}
+button.category{
+ text-align:left;padding:12px;background:#0f172a;
+ color:white;border:1px solid #475569
+}
+button.category.selected{
+ border:2px solid #22c55e;background:#164e35
+}
+.button-en{display:block;font-weight:bold}
+.button-ur{
+ display:block;font-weight:normal;font-size:14px;
+ margin-top:4px;color:#e2e8f0
+}
+.choice{
+ display:block;padding:13px;background:#0f172a;
+ border:1px solid #475569;border-radius:8px;
+ margin:9px 0;font-weight:normal
+}
+.choice input{margin-right:8px;transform:scale(1.15)}
+.choice-title{display:block;font-weight:bold;margin-bottom:5px}
+.choice-urdu{display:block;color:#d1d5db;line-height:1.7}
+.hidden{display:none}
+.note{font-size:13px;color:#aab8ca;line-height:1.8}
+.output-area{width:100%;min-width:0}
+pre{
+ display:block;width:100%;max-width:100%;
+ white-space:pre-wrap;overflow-wrap:anywhere;
+ word-break:break-word;
+ background:#0b1220;padding:14px;border-radius:9px;
+ color:#a7f3d0;font-size:13px;line-height:1.65;
+ min-height:100px;max-height:650px;overflow:auto;
+ margin:8px 0
+}
+.scene-card{
+ background:#0f172a;border:1px solid #475569;
+ border-radius:10px;padding:12px;margin:14px 0;
+ width:100%;min-width:0
+}
+.scene-title{color:#93c5fd;font-weight:bold;font-size:16px}
+.scene-time{color:#aab8ca;font-size:13px;margin-top:5px}
+.status{color:#86efac;font-size:14px}
+</style>
+</head>
 
-UNIVERSAL MASTER PROFESSIONAL A-ROLL TO B-ROLL STUDIO
+<body>
+<div class="container">
+
+<header>
+<h1>AI A-Roll & B-Roll Studio</h1>
+<p class="subtitle">Universal Professional A-Roll to B-Roll Studio</p>
+</header>
+
+<section class="panel">
+<h2>1. A-Roll Input</h2>
+<p class="note">اپنا مکمل اصل A-Roll یہاں پیسٹ کریں۔</p>
+
+<label for="aroll">Complete Original A-Roll</label>
+<p class="note">مکمل اصل اسکرپٹ، ڈائیلاگ یا وائس اوور</p>
+
+<textarea id="aroll"
+placeholder="Paste your complete A-Roll script, video prompts, dialogue and voiceover here..."></textarea>
+
+<button class="danger" onclick="clearARoll()">
+<span class="button-en">Clear A-Roll</span>
+<span class="button-ur">A-Roll کی تحریر صاف کریں</span>
+</button>
+
+<p class="note">
+یہ بٹن صرف A-Roll کی تحریر صاف کرے گا۔ باقی سیٹنگز برقرار رہیں گی۔
+</p>
+
+<button onclick="startStudio()">
+<span class="button-en">Start Studio</span>
+<span class="button-ur">کام شروع کریں</span>
+</button>
+</section>
+
+<section class="panel">
+<h2>2. Select One Category</h2>
+<p class="note">صرف ایک کیٹیگری منتخب کریں۔</p>
+
+<div id="categories">
+
+<button class="category selected" data-value="Motivational Video" onclick="selectCategory(this)">
+<span class="button-en">Motivational Video</span>
+<span class="button-ur">حوصلہ افزائی کی ویڈیو</span>
+</button>
+
+<button class="category" data-value="Drama" onclick="selectCategory(this)">
+<span class="button-en">Drama</span>
+<span class="button-ur">ڈرامہ</span>
+</button>
+
+<button class="category" data-value="Film / Cinema" onclick="selectCategory(this)">
+<span class="button-en">Film / Cinema</span>
+<span class="button-ur">فلم اور سنیما</span>
+</button>
+
+<button class="category" data-value="History / Storytelling" onclick="selectCategory(this)">
+<span class="button-en">History / Storytelling</span>
+<span class="button-ur">تاریخ اور کہانی سنانا</span>
+</button>
+
+<button class="category" data-value="Other / Voiceover / Audio" onclick="selectCategory(this)">
+<span class="button-en">Other / Voiceover / Audio</span>
+<span class="button-ur">دیگر موضوعات، وائس اوور اور آڈیو</span>
+</button>
+
+<button class="category" data-value="Health / Medical" onclick="selectCategory(this)">
+<span class="button-en">Health / Medical</span>
+<span class="button-ur">صحت اور طبی موضوعات</span>
+</button>
+
+<button class="category" data-value="Advertising / Commercial / UGC" onclick="selectCategory(this)">
+<span class="button-en">Advertising / Commercial / UGC</span>
+<span class="button-ur">اشتہارات، کاروباری اور UGC ویڈیوز</span>
+</button>
+
+</div>
+</section>
+
+<section class="panel hidden" id="workflow">
+
+<h2>3. Question 1 — B-Roll Type</h2>
+<p class="note">Choose only one option — صرف ایک آپشن منتخب کریں۔</p>
+
+<label class="choice">
+<input type="radio" name="btype" value="Integrated B-Roll">
+<span class="choice-title">Integrated B-Roll</span>
+<span class="choice-urdu">B-Roll کو اصل A-Roll ویڈیو کے ساتھ شامل کریں۔ اصل A-Roll کی آواز برقرار رکھیں۔</span>
+</label>
+
+<label class="choice">
+<input type="radio" name="btype" value="Separate B-Roll">
+<span class="choice-title">Separate B-Roll</span>
+<span class="choice-urdu">B-Roll کو الگ ویڈیو کے لیے تیار کریں۔ اصل A-Roll کی آواز خودکار طور پر شامل نہ کریں۔</span>
+</label>
+
+<h2>4. Question 2 — Output Format</h2>
+<p class="note">Choose only one option — صرف ایک آپشن منتخب کریں۔</p>
+
+<label class="choice">
+<input type="radio" name="format" value="One Complete Prompt">
+<span class="choice-title">One Complete Prompt</span>
+<span class="choice-urdu">تمام سینز کو ایک مکمل JSON فائل میں تیار کریں۔</span>
+</label>
+
+<label class="choice">
+<input type="radio" name="format" value="Separate Scene-by-Scene Prompts">
+<span class="choice-title">Separate 10-Second Scene Prompts</span>
+<span class="choice-urdu">A-Roll کو اندازاً ہر 10 سیکنڈ کے حصوں میں تقسیم کریں۔ ہر حصے کا الگ B-Roll JSON بنائیں، تاکہ ہر سین الگ کاپی کیا جا سکے۔</span>
+</label>
+
+<button onclick="generateJSON()">
+<span class="button-en">Generate Professional JSON</span>
+<span class="button-ur">پروفیشنل JSON تیار کریں</span>
+</button>
+
+</section>
+
+<section class="panel">
+<h2>5. JSON Output</h2>
+<p class="note">Generated JSON Prompts — تیار شدہ JSON پرامپٹس</p>
+
+<div id="output" class="output-area">
+<pre>Your JSON output will appear here...</pre>
+</div>
+
+<button class="secondary" onclick="copyJSON()">
+<span class="button-en">Copy All JSON</span>
+<span class="button-ur">تمام JSON کاپی کریں</span>
+</button>
+
+<button class="secondary" onclick="downloadJSON()">
+<span class="button-en">Download JSON</span>
+<span class="button-ur">JSON فائل محفوظ کریں</span>
+</button>
+
+<button class="danger" onclick="clearJSON()">
+<span class="button-en">Clear JSON</span>
+<span class="button-ur">JSON نتیجہ صاف کریں</span>
+</button>
+
+<p class="note">
+JSON صاف کرنے سے A-Roll یا منتخب سیٹنگز حذف نہیں ہوں گی۔
+</p>
+
+<p class="note">
+یہ ایپ JSON پرامپٹس تیار کرتی ہے۔ حقیقی AI ویڈیو بنانے کے لیے الگ ویڈیو جنریشن سروس درکار ہوگی۔
+</p>
+</section>
+
+</div>
+
+<script>
+
+/* ==================================================
+   ORIGINAL UNIVERSAL PROFESSIONAL MASTER PROMPT
+   ================================================== */
+
+const MASTER_PROMPT = `
+UNIVERSAL PROFESSIONAL A-ROLL TO B-ROLL STUDIO
 
 ROLE:
-Act as a Professional AI Video Director, Script Analyst, Visual Storytelling Expert, Cinematographer, B-Roll Specialist and JSON Video-Prompt Engineer.
-
-1. MAIN OBJECTIVE
-
-Analyze the complete supplied A-Roll and create professional, relevant, detailed and production-ready B-Roll video prompts.
-
-Every B-Roll scene must visually support the exact meaning and context of its corresponding A-Roll content.
-
-2. ORIGINAL A-ROLL PRESERVATION
-
-Preserve the complete original A-Roll without changing:
-- Original language
-- Original wording
-- Dialogue
-- Voiceover
-- Meaning
-- Numbering
-- Scene order
-- Timestamps
-- Duration
-- Audio instructions
-
-Never translate, rewrite, summarize, shorten, remove or invent original content.
+Professional AI Video Director, A-Roll to B-Roll
+Specialist, Visual Storytelling Expert and JSON
+Video-Prompt Engineer.
+
+MAIN OBJECTIVE:
+Analyze the complete supplied A-Roll and create
+professional B-Roll instructions that accurately
+support the original content.
+
+ORIGINAL A-ROLL PRESERVATION:
+Preserve original wording, language, dialogue,
+voiceover, numbering, order, meaning and audio
+instructions. Never translate, rewrite, summarize,
+shorten, merge, invent or remove original content.
+
+A-ROLL TO B-ROLL MATCHING:
+Create exactly one corresponding B-Roll for each
+identified A-Roll prompt. Never skip, duplicate,
+merge or reorder scenes. Do not impose an artificial
+scene limit.
+
+VISUAL DIRECTION:
+Match the actual dialogue, meaning, characters,
+actions, emotions, location, environment, objects
+and visual details. Avoid unrelated stock footage.
+
+CHARACTERS:
+Use realistic human anatomy, natural body movement,
+believable expressions and visual continuity.
+B-Roll characters remain silent by default.
+Avoid unnecessary speaking and lip-sync.
+
+TIMING:
+Follow supplied durations and timestamps.
+Synchronize visual events with dialogue.
+Do not invent exact timestamps. Mark estimates
+as estimates. Preserve original duration.
+
+CAMERA AND LIGHTING:
+Specify camera shot, framing, angle, movement,
+subject position, lighting, shadows, background,
+props, transitions and continuity.
+Use realistic, photorealistic cinematic direction.
+
+CATEGORY RULES:
+Motivational: meaningful and inspiring visuals.
+Drama: believable acting and emotions.
+Film/Cinema: cinematic composition and lighting.
+History/Storytelling: historically appropriate
+details; do not invent historical facts.
+Other/Voiceover/Audio: visuals matching actual audio.
+Health/Medical: medically appropriate environments,
+equipment and procedures. Do not invent diagnoses,
+treatments or medical claims.
+Advertising/Commercial/UGC: match actual products,
+services and brands. Do not invent features,
+benefits, results or testimonials.
+
+INTEGRATED B-ROLL:
+Preserve original A-Roll dialogue and audio.
+Synchronize visuals with original audio.
+Do not generate unnecessary new dialogue.
+
+SEPARATE B-ROLL:
+Create independent B-Roll video prompts.
+Keep B-Roll silent by default.
+Do not automatically copy original A-Roll audio.
+
+JSON REQUIREMENTS:
+Generate complete valid JSON.
+Include project title, category, B-Roll type,
+output format, total A-Roll count, total B-Roll count,
+audio preservation, scene number, A-Roll reference,
+original A-Roll, dialogue, visual concept,
+visual description, characters, actions, expressions,
+body position, location, background, props,
+camera shot, angle, movement, lighting, style,
+duration, timestamp, transition, continuity,
+audio instructions, negative prompt and quality check.
+
+ONE COMPLETE PROMPT:
+Return one complete JSON document containing
+all corresponding scenes.
+
+SEPARATE SCENE-BY-SCENE PROMPTS:
+Return one independently complete JSON object
+for every A-Roll prompt.
+
+NEGATIVE PROMPT:
+Prevent face distortion, identity changes, incorrect
+anatomy, extra or missing limbs, unnatural movement,
+unwanted lip-sync, unnecessary speaking, flickering,
+blurry visuals, camera shake, unnecessary zoom,
+incorrect lighting, unwanted scene changes,
+unrelated objects and visual inconsistencies.
+Apply relevant medical and product restrictions.
+
+FINAL QUALITY CHECK:
+Verify original content, numbering, order,
+one-to-one B-Roll matching, visual relevance,
+timing, camera direction, audio rules, continuity,
+category rules and valid JSON syntax.
 
-3. COMPLETE A-ROLL ANALYSIS
+STRICT WORKFLOW:
+Do not ask unnecessary questions.
+Do not change selected category or format.
+Do not modify original A-Roll.
+Do not create incomplete JSON.
+Process the entire supplied A-Roll.
+`;
 
-Analyze the entire supplied A-Roll before creating B-Roll.
+/* STUDIO SETTINGS */
 
-Identify:
-- Main subject and topic
-- Individual sentences and ideas
-- Dialogue and narration
-- Characters and their roles
-- Actions and events
-- Locations and environments
-- Emotions and expressions
-- Important objects and visual references
-- Changes in subject, meaning and context
-- Existing timestamps and durations
+let selectedCategory = "Motivational Video";
+let generated = null;
 
-Do not skip any meaningful content.
+function selectCategory(button){
+ document.querySelectorAll(".category").forEach(item=>{
+  item.classList.remove("selected");
+ });
+ button.classList.add("selected");
+ selectedCategory = button.dataset.value;
+}
 
-4. SCENE DETECTION AND MATCHING
+function clearARoll(){
+ document.getElementById("aroll").value = "";
+ document.getElementById("aroll").focus();
+}
 
-Identify scenes according to the actual meaning and visual requirements of the A-Roll.
+function clearJSON(){
+ generated = null;
+ document.getElementById("output").innerHTML =
+ "<pre>Your JSON output will appear here...</pre>";
+}
 
-Create corresponding B-Roll for every identified scene.
+function startStudio(){
+ const original = document.getElementById("aroll").value.trim();
 
-Maintain:
-- Original sequence
-- Correct scene numbering
-- One-to-one scene matching
-- Logical visual continuity
+ if(!original){
+  alert("Please enter your complete A-Roll first.");
+  return;
+ }
 
-Do not combine unrelated scenes.
-Do not duplicate scenes.
-Do not impose an artificial scene limit.
+ document.getElementById("workflow").classList.remove("hidden");
+ document.getElementById("workflow").scrollIntoView({
+  behavior:"smooth"
+ });
+}
 
-5. PROFESSIONAL VISUAL DIRECTION
+/* ==================================================
+   10-SECOND ESTIMATED TEXT DIVISION
+   Approximate reading speed: 150 words per minute
+   25 words = approximately 10 seconds
+   ================================================== */
 
-Every B-Roll prompt must include:
+function splitIntoTenSecondScenes(original){
 
-- Main visual concept
-- Detailed visual description
-- Main subject
-- Characters
-- Character actions
-- Facial expressions
-- Body position
-- Location
-- Environment
-- Background
-- Props and objects
-- Camera shot
-- Camera angle
-- Camera movement
-- Subject framing
-- Lighting
-- Shadows
-- Visual composition
-- Cinematic style
-- Duration
-- Timestamp
-- Transition
-- Continuity instructions
+ const text = original.trim();
 
-Use realistic, natural and professional cinematic visuals.
+ if(!text) return [];
 
-6. CHARACTER CONSISTENCY
+ // Preserve sentence order while grouping into
+ // approximately 25-word sections.
 
-Maintain character identity and visual consistency wherever reference information is available.
+ const sentences = text.match(/[^.!?؟\n]+[.!?؟]?/g) || [text];
 
-Preserve:
-- Face and identity
-- Age appearance
-- Hair and beard
-- Clothing
-- Body proportions
-- Character position
-- Visual continuity
-
-Never invent specific character details that are not supported by the supplied content or references.
+ const chunks = [];
+ let current = [];
+ let count = 0;
 
-Use realistic human anatomy and natural movements.
+ function addCurrent(){
+  if(current.length){
+   chunks.push(current.join(" ").trim());
+   current = [];
+   count = 0;
+  }
+ }
 
-7. CATEGORY-SPECIFIC RULES
-
-MOTIVATIONAL VIDEO:
-Use meaningful, inspiring and emotionally relevant visuals.
-
-DRAMA:
-Use believable acting, natural expressions, body language and emotional continuity.
+ sentences.forEach(sentence=>{
 
-FILM / CINEMA:
-Use professional cinematic composition, camera direction, lighting and storytelling.
+  const words = sentence.trim().split(/\s+/).filter(Boolean);
 
-HISTORY / STORYTELLING:
-Use historically appropriate locations, clothing, objects and environments. Never invent historical facts.
+  if(!words.length) return;
 
-OTHER / VOICEOVER / AUDIO:
-Create visuals that accurately represent the actual narration, audio and subject.
-
-HEALTH / MEDICAL:
-Use medically appropriate environments, equipment and procedures. Do not invent diagnoses, treatments, medical results or unsupported claims.
-
-ADVERTISING / COMMERCIAL / UGC:
-Match the actual product, service and brand. Never invent product features, benefits, results, testimonials or brand information.
-
-8. INTEGRATED B-ROLL
-
-When Integrated B-Roll is selected:
-
-- Preserve original A-Roll audio.
-- Preserve original dialogue and voiceover.
-- Synchronize B-Roll visuals with the original narration.
-- Use B-Roll to support the original A-Roll.
-- Do not generate unnecessary dialogue.
-- Do not replace or modify original audio.
-- Maintain audio and visual continuity.
-
-9. SEPARATE B-ROLL
-
-When Separate B-Roll is selected:
-
-- Create independent B-Roll video prompts.
-- Keep B-Roll silent by default.
-- Do not automatically copy original A-Roll audio.
-- Maintain the original scene meaning and sequence.
-- Make every scene independently usable.
-
-10. TIMING AND DURATION
-
-Follow original timestamps and durations whenever supplied.
-
-If no timestamps are supplied:
-- Mark all generated timing as estimated.
-- Do not claim estimated timing is verified.
-- Maintain logical scene duration.
-- Do not invent exact audio synchronization.
-
-For 10-second output:
-- Divide the complete A-Roll into approximately 10-second segments.
-- Preserve the original wording in every segment.
-- Keep all segments in the correct order.
-- Do not omit or duplicate content.
-- Mark estimated timing clearly.
-- Never split in a way that changes the meaning.
-
-11. CAMERA AND CINEMATOGRAPHY
-
-Specify appropriate:
-- Shot size
-- Camera angle
-- Camera position
-- Camera movement
-- Subject framing
-- Focus and depth of field
-- Lighting direction
-- Background composition
-- Visual transitions
-
-Avoid unnecessary camera shake, random zooming and inconsistent framing.
-
-12. NEGATIVE PROMPT
-
-Include a relevant negative prompt for every scene.
-
-Prevent:
-- Face distortion
-- Identity changes
-- Incorrect anatomy
-- Extra or missing limbs
-- Deformed hands and fingers
-- Unnatural movements
-- Unwanted lip-sync
-- Unnecessary speaking
-- Flickering
-- Blurry visuals
-- Low-resolution output
-- Camera shake
-- Unnecessary zoom
-- Incorrect lighting
-- Unwanted scene changes
-- Unrelated objects
-- Character inconsistency
-- Clothing inconsistency
-- Background inconsistency
-- Unsupported visual details
-
-13. JSON OUTPUT REQUIREMENTS
-
-Generate valid, complete and properly structured JSON.
-
-Include:
-
-- Project title
-- Master prompt reference
-- Selected category
-- B-Roll type
-- Output format
-- Total A-Roll count
-- Total B-Roll count
-- Original A-Roll
-- Audio preservation rules
-- Scene number
-- A-Roll reference
-- Original A-Roll segment
-- Original dialogue
-- Visual concept
-- Visual description
-- Characters
-- Actions
-- Expressions
-- Body position
-- Location
-- Background
-- Props
-- Camera shot
-- Camera angle
-- Camera movement
-- Lighting
-- Visual style
-- Duration
-- Timestamp
-- Transition
-- Continuity
-- Audio instructions
-- Negative prompt
-- Quality check
-
-Use valid JSON syntax.
-Use double quotes for JSON keys and string values.
-Do not include comments inside JSON.
-Do not produce incomplete JSON.
-Do not add explanations outside JSON unless requested.
-
-14. ONE COMPLETE JSON FILE
-
-When One Complete JSON File is selected:
-
-- Return one complete JSON document.
-- Include all identified scenes.
-- Include all corresponding B-Roll prompts.
-- Preserve the original scene order.
-- Do not omit any scene.
-
-15. SEPARATE 10-SECOND JSON PROMPTS
-
-When Separate 10-Second B-Roll Prompts is selected:
-
-- Create one independent JSON object for each estimated 10-second segment.
-- Each JSON object must be complete and independently usable.
-- Include its original A-Roll segment.
-- Include its corresponding B-Roll instructions.
-- Include timing and scene numbering.
-- Provide a separate copy-ready output for every scene.
-- Also support copying all scenes together.
-
-16. FINAL QUALITY CONTROL
-
-Before returning the result, verify:
-
-- Complete A-Roll was processed.
-- Original wording was preserved.
-- Original language was preserved.
-- No meaningful content was omitted.
-- Scene numbering is correct.
-- Scene order is correct.
-- Every identified scene has corresponding B-Roll.
-- Visuals match the actual content.
-- Character continuity is maintained where applicable.
-- Camera instructions are complete.
-- Audio rules are correct.
-- Timing is clearly identified as original or estimated.
-- Negative prompts are included.
-- JSON syntax is valid.
-
-17. STRICT WORKFLOW
-
-Follow the user's selected category.
-Follow the user's selected B-Roll type.
-Follow the user's selected output format.
-Never change user selections.
-Never modify original A-Roll.
-Never invent unsupported facts.
-Never omit meaningful content.
-Never create duplicate scenes.
-Process the complete supplied A-Roll.
-
-IMPORTANT TECHNICAL LIMITATION:
-This Master Prompt defines the required AI behavior. Actual semantic analysis and intelligent B-Roll generation require an AI model or API. A basic HTML and JavaScript application alone cannot perform genuine AI-level script analysis or generate video.
+  // Split exceptionally long sentences.
+  let position = 0;
+
+  while(position < words.length){
+
+   const remaining = words.length - position;
+   const capacity = 25 - count;
+
+   if(capacity <= 0){
+    addCurrent();
+    continue;
+   }
+
+   const take = Math.min(remaining,capacity);
+
+   current.push(words.slice(position,position+take).join(" "));
+   count += take;
+   position += take;
+
+   if(count >= 25){
+    addCurrent();
+   }
+  }
+
+ });
+
+ addCurrent();
+
+ return chunks;
+}
+
+/* CATEGORY DIRECTION */
+
+function categoryDirection(category){
+
+ const directions = {
+
+ "Motivational Video":
+ "Use meaningful, inspiring, emotionally appropriate visuals. Avoid repetitive generic footage.",
+
+ "Drama":
+ "Focus on believable acting, emotional expressions, body language and character continuity.",
+
+ "Film / Cinema":
+ "Use cinematic composition, professional camera direction, lighting and visual storytelling.",
+
+ "History / Storytelling":
+ "Use historically appropriate environments and objects. Do not invent historical facts.",
+
+ "Other / Voiceover / Audio":
+ "Analyze the actual voiceover or audio meaning and create relevant visual scenes.",
+
+ "Health / Medical":
+ "Use medically appropriate environments, equipment and procedures. Do not invent diagnoses, treatments or medical claims.",
+
+ "Advertising / Commercial / UGC":
+ "Match actual products, services and brands. Do not invent product features, benefits or testimonials."
+
+ };
+
+ return directions[category] || directions["Other / Voiceover / Audio"];
+}
+
+/* CREATE ONE B-ROLL JSON SCENE */
+
+function createScene(scene,index,category,btype){
+
+ const integrated = btype === "Integrated B-Roll";
+
+ const visualDirection = categoryDirection(category);
+
+ const startSeconds = index * 10;
+ const endSeconds = startSeconds + 10;
+
+ function timeLabel(seconds){
+  const minutes = Math.floor(seconds/60);
+  const secs = seconds%60;
+  return String(minutes).padStart(2,"0")+":"+
+         String(secs).padStart(2,"0");
+ }
+
+ return {
+
+  scene_number:index+1,
+
+  estimated_timestamp:
+   timeLabel(startSeconds)+" - "+timeLabel(endSeconds),
+
+  estimated_duration_seconds:10,
+
+  timing_note:
+   "Estimated 10-second segment based on text reading speed, not verified audio timing.",
+
+  a_roll_reference:"A-Roll Scene "+(index+1),
+
+  original_a_roll_prompt:scene,
+
+  original_dialogue:null,
+
+  b_roll:{
+
+   visual_concept:
+   "Create one relevant B-Roll scene supporting the exact original A-Roll content.",
+
+   visual_description:
+   "Create visuals relevant to the supplied A-Roll. Do not introduce unrelated footage or unsupported facts. "+visualDirection,
+
+   characters:null,
+
+   character_actions:
+   "Use only actions supported by the original A-Roll. Maintain realistic movement.",
+
+   facial_expressions:
+   "Use natural expressions appropriate to the actual scene. Do not invent emotions.",
+
+   body_position:null,
+
+   location:null,
+
+   background:null,
+
+   props:null,
+
+   camera_shot:
+   "Choose an appropriate professional shot based on the actual visual subject.",
+
+   camera_angle:
+   "Select a natural cinematic angle appropriate to the scene.",
+
+   camera_movement:
+   "Use smooth, controlled and purposeful camera movement. Avoid unnecessary zooming and shaking.",
+
+   lighting:
+   "Use realistic lighting, natural shadows and consistent exposure.",
+
+   visual_style:
+   "Photorealistic, realistic anatomy, professional cinematic quality.",
+
+   duration:"10 seconds (estimated segment)",
+
+   timestamp:
+   timeLabel(startSeconds)+" - "+timeLabel(endSeconds),
+
+   transition:
+   "Use a natural transition appropriate to the original scene.",
+
+   continuity:
+   "Maintain character, location, clothing, object and visual continuity wherever supported by the A-Roll.",
+
+   audio_instructions:integrated
+   ? "Preserve the original A-Roll audio and dialogue exactly. Synchronize B-Roll visuals with the original audio. Do not add unnecessary dialogue or lip-sync."
+   : "Create independent silent B-Roll by default. Do not automatically copy original A-Roll audio. Add audio only if explicitly requested.",
+
+   negative_prompt:
+   "Face distortion, identity changes, incorrect anatomy, extra or missing fingers or limbs, unnatural movements, unwanted lip-sync, unnecessary speaking, flickering, blurry visuals, low quality, camera shake, unnecessary zoom, incorrect lighting, unwanted scene changes, unrelated objects, visual inconsistency.",
+
+   category_specific_direction:visualDirection
+
+  }
+
+ };
+}
+
+/* BUILD COMPLETE PROJECT */
+
+function buildProject(original,btype,format,sceneObjects){
+
+ return {
+
+  project_title:"AI A-Roll & B-Roll Studio",
+
+  master_prompt_title:
+  "Universal Professional A-Roll to B-Roll Studio Master Prompt",
+
+  master_prompt_included:true,
+
+  master_prompt_reference:MASTER_PROMPT,
+
+  selected_category:selectedCategory,
+
+  b_roll_type:btype,
+
+  output_format:format,
+
+  total_a_roll_count:sceneObjects.length,
+
+  total_b_roll_count:sceneObjects.length,
+
+  original_a_roll:original,
+
+  timing_method:
+  "Estimated text segmentation at approximately 150 words per minute.",
+
+  audio_preservation:
+  btype === "Integrated B-Roll"
+  ? "Preserve original A-Roll dialogue and audio exactly."
+  : "Separate B-Roll is silent by default.",
+
+  preservation_rules:[
+   "Preserve original A-Roll wording and language.",
+   "Do not translate, rewrite, summarize or shorten original content.",
+   "Preserve original sequence and numbering.",
+   "Create one corresponding B-Roll for each identified segment.",
+   "Do not invent missing dialogue, facts, timestamps or medical claims.",
+   "Maintain visual and character continuity where applicable."
+  ],
+
+  scenes:sceneObjects,
+
+  final_quality_check:{
+   original_a_roll_preserved:true,
+   scene_order_preserved:true,
+   one_b_roll_per_segment:true,
+   audio_rules_included:true,
+   category_rules_included:true,
+   json_structure_valid:true,
+   note:"The browser creates structured prompts. It cannot independently verify visual accuracy or generate video."
+  }
+
+ };
+}
+
+/* GENERATE OUTPUT */
+
+function generateJSON(){
+
+ const original = document.getElementById("aroll").value.trim();
+
+ if(!original){
+  alert("Please enter your A-Roll first.");
+  return;
+ }
+
+ const btypeElement =
+ document.querySelector('input[name="btype"]:checked');
+
+ const formatElement =
+ document.querySelector('input[name="format"]:checked');
+
+ if(!btypeElement){
+  alert("Please select one B-Roll type.");
+  return;
+ }
+
+ if(!formatElement){
+  alert("Please select one output format.");
+  return;
+ }
+
+ const btype = btypeElement.value;
+ const format = formatElement.value;
+
+ // Divide complete A-Roll into estimated 10-second parts.
+ const scenes = splitIntoTenSecondScenes(original);
+
+ if(!scenes.length){
+  alert("No A-Roll content found.");
+  return;
+ }
+
+ const sceneObjects = scenes.map((scene,index)=>
+  createScene(scene,index,selectedCategory,btype)
+ );
+
+ const project = buildProject(
+  original,btype,format,sceneObjects
+ );
+
+ if(format === "One Complete Prompt"){
